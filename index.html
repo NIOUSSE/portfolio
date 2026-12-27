@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Adrien Roland – Bâtiments modélisés dans Revit</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <div id="author">Adrien Roland</div>
+    <h1>Bâtiments modélisés dans Revit</h1>
+    <p>Quatre projets d’étude. Chacun s’explore en 3D dans le navigateur, avec ses plans et ses maquettes Revit et IFC à télécharger.</p>
+    <p>Les trois médiathèques répondent au même programme, sur le même terrain : chacune répète une pièce différente.</p>
+  </header>
+  <ul id="buildings"></ul>
+  <!-- French law: a personal site may leave out its author's address if it names its host. -->
+  <footer><small>Site personnel, sans but commercial. Hébergeur : GitHub, Inc., 88 Colin P. Kelly Jr. St., San Francisco, CA 94107, États-Unis.</small></footer>
+</main>
+
+<script type="module">
+  import { buildings } from "./buildings.js";
+
+  document.getElementById("buildings").innerHTML = buildings
+    .map(({ id, name, tag, line }) => `
+      <li><a href="batiment.html?b=${id}">
+        <img src="batiments/${id}/carte.jpg" alt="">
+        <h2>${name}${tag ? ` <span class="tag">${tag}</span>` : ""}</h2>
+        <p>${line}</p>
+      </a></li>`)
+    .join("");
+</script>
+</body>
+</html>

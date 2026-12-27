@@ -1,0 +1,182 @@
+// The texts and the files of every building. A new one is an entry here and a folder in batiments/.
+// tests/smoke.cjs compares the weights with the files, outils/weigh.py writes them.
+// `cut`: where the first cut falls, when halfway up is inside a floor.
+export const buildings = [
+  {
+    id: "projet-test-1",
+    name: "Projet test 1",
+    line: "Un siège d’entreprise en anneau, autour d’un jardin.",
+    intro: [
+      "Siège d’entreprise en anneau, autour d’un jardin de 96 m de diamètre : bureaux, deux restaurants, auditorium, salle de sport et toiture-terrasse végétalisée.",
+      "Projet d’étude, conçu et modélisé de la structure aux réseaux et au mobilier.",
+    ],
+    figures: [
+      ["140 m", "de diamètre"],
+      ["4", "niveaux et une toiture-terrasse"],
+      ["34 000 m²", "de planchers"],
+      ["80", "nervures en façade"],
+    ],
+    galleries: [
+      {
+        title: "Plans",
+        text: "Douze planches choisies parmi 119, à ouvrir puis agrandir. Elles datent du 16 décembre 2026 : le jardin et les sas du patio, ajoutés ensuite, se voient seulement dans la maquette.",
+        items: [
+          ["axonometrie", "Vue d’ensemble", "PDF, 3,2 Mo"],
+          ["eclate-rdc", "Rez-de-chaussée en volume", "PDF, 2,0 Mo"],
+          ["plan-rdc", "Plan du rez-de-chaussée", "PDF, 0,6 Mo"],
+          ["plan-r1", "Plan du premier étage", "PDF, 0,7 Mo"],
+          ["plan-toiture", "Plan de la toiture-terrasse", "PDF, 0,5 Mo"],
+          ["secteur-rdc", "Un secteur du rez-de-chaussée", "PDF, 0,2 Mo"],
+          ["noyau-rdc", "Un noyau de services", "PDF, 0,2 Mo"],
+          ["facades-nord", "Façades nord", "PDF, 0,4 Mo"],
+          ["coupe-hall", "Coupe sur le hall", "PDF, 75 Ko"],
+          ["ventilation-noyau", "Ventilation autour d’un noyau", "PDF, 0,3 Mo"],
+          ["ventilation-3d", "Ventilation en volume", "PDF, 1,1 Mo"],
+          ["synthese-plafond", "Tous les réseaux du plafond", "PDF, 0,2 Mo"],
+        ],
+      },
+    ],
+    rvt: "54,5 Mo",
+    ifc: "46,0 Mo (246 Mo une fois ouvert)",
+  },
+  {
+    id: "mediatheque",
+    name: "Médiathèque",
+    line: "Trois niveaux de lecture sous seize nervures de béton blanc.",
+    intro: [
+      "Médiathèque de quartier sur trois niveaux. Une seule pièce, une nervure de béton blanc répétée tous les 4 m, dessine les deux façades : des arches côté rue, des côtes et des lames horizontales côté jardin.",
+      "Projet d’étude, conçu et modélisé de la structure aux réseaux et au mobilier.",
+    ],
+    figures: [
+      ["60 m", "de long"],
+      ["3", "niveaux"],
+      ["1 730 m²", "de planchers"],
+      ["16", "nervures"],
+      ["58", "pièces"],
+    ],
+    galleries: [
+      {
+        title: "Images",
+        text: "Vues tirées de la maquette, à ouvrir puis agrandir.",
+        items: [
+          ["ensemble", "Vue d’ensemble", "Image, 0,2 Mo"],
+          ["entree", "L’entrée, entre deux jambes d’une nervure", "Image, 0,3 Mo"],
+          ["toiture", "La toiture et le jardin", "Image, 0,3 Mo"],
+          ["hall", "Le hall et son escalier", "Image, 0,3 Mo"],
+          ["jeunesse", "La salle jeunesse", "Image, 0,2 Mo"],
+          ["adultes", "La salle des adultes", "Image, 0,3 Mo"],
+          ["palier", "Le palier du deuxième étage", "Image, 0,4 Mo"],
+          ["relief-rdc", "Rez-de-chaussée en volume", "Image, 0,2 Mo"],
+          ["relief-r1", "Premier étage en volume", "Image, 0,2 Mo"],
+          ["relief-r2", "Deuxième étage en volume", "Image, 0,2 Mo"],
+          ["reseaux-r1", "Ventilation et lampes du premier étage", "Image, 0,2 Mo"],
+          ["ventilation", "Le local de ventilation", "Image, 0,2 Mo"],
+        ],
+      },
+      {
+        title: "Plans",
+        text: "Dessins tirés de la maquette, à ouvrir puis agrandir. Les planches complètes, avec cotes et légendes, restent à faire.",
+        items: [
+          ["plan-0", "Plan du rez-de-chaussée", "PDF, 0,3 Mo"],
+          ["plan-1", "Plan du premier étage", "PDF, 0,2 Mo"],
+          ["plan-2", "Plan du deuxième étage", "PDF, 0,2 Mo"],
+          ["plan-3", "Plan de la toiture", "PDF, 47 Ko"],
+          ["facade-rue", "Façade sur la rue", "PDF, 91 Ko"],
+          ["facade-jardin", "Façade sur le jardin", "PDF, 69 Ko"],
+          ["coupe-travers", "Coupe sur l’escalier du hall", "PDF, 0,2 Mo"],
+          ["coupe-long", "Coupe en long", "PDF, 0,3 Mo"],
+        ],
+      },
+    ],
+    rvt: "51,2 Mo",
+    ifc: "6,6 Mo (31 Mo une fois ouvert)",
+  },
+  {
+    id: "arc",
+    name: "Arc",
+    tag: "Esquisse",
+    cut: 0.62,
+    line: "Une médiathèque faite d’un seul demi-cercle, répété du sol au toit.",
+    intro: [
+      "Médiathèque de quartier sur deux niveaux. Un demi-cercle de 3,30 m de rayon, répété dans les deux sens, forme les voûtes, les façades et le toit planté, qui se cabre vers la rue.",
+      "Projet d’étude au stade de l’esquisse : la structure, les façades et la toiture sont dans la maquette&nbsp;; les cloisons, les réseaux et le mobilier n’y sont pas encore.",
+    ],
+    figures: [
+      ["51 m", "de long"],
+      ["2", "niveaux"],
+      ["1 840 m²", "de planchers"],
+      ["21", "voûtes, et autant de coques de toit"],
+    ],
+    galleries: [
+      {
+        title: "Images",
+        text: "Cinq images de synthèse calculées d’après le projet, et une vue de la maquette. Le mobilier et les lampes, à l’intérieur, montrent une intention.",
+        items: [
+          ["rue", "Depuis la rue", "Image, 0,2 Mo"],
+          ["ensemble", "Vue d’ensemble", "Image, 0,2 Mo"],
+          ["jardin", "Côté jardin, le toit planté", "Image, 0,3 Mo"],
+          ["hall", "Le hall", "Image, 0,1 Mo"],
+          ["adultes", "La salle des adultes", "Image, 0,2 Mo"],
+          ["maquette", "La maquette", "Image, 0,2 Mo"],
+        ],
+      },
+      {
+        title: "Plans",
+        text: "Dessins tirés de la maquette, à ouvrir puis agrandir. Les salles ne sont pas encore cloisonnées.",
+        items: [
+          ["plan-0", "Plan du rez-de-chaussée", "PDF, 0,1 Mo"],
+          ["plan-1", "Plan de l’étage", "PDF, 100 Ko"],
+          ["facade-rue", "Façade sur la rue", "PDF, 0,3 Mo"],
+          ["facade-jardin", "Façade sur le jardin", "PDF, 0,3 Mo"],
+          ["coupe-travers", "Coupe sur le hall", "PDF, 0,2 Mo"],
+          ["coupe-long", "Coupe en long", "PDF, 0,2 Mo"],
+        ],
+      },
+    ],
+    rvt: "64,5 Mo",
+    ifc: "5,2 Mo (20 Mo une fois ouvert)",
+  },
+  {
+    id: "losange",
+    name: "Losange",
+    tag: "Esquisse",
+    cut: 0.62,
+    line: "Une médiathèque autour d’un patio, derrière un écran de terre cuite.",
+    intro: [
+      "Médiathèque de quartier sur deux niveaux, autour d’un patio. Une pièce creuse de terre cuite en losange, répétée de la façade au toit, s’ouvre ou se ferme selon la lumière voulue.",
+      "Projet d’étude au stade de l’esquisse : la structure, les façades et la toiture sont dans la maquette&nbsp;; les cloisons, les réseaux et le mobilier n’y sont pas encore.",
+    ],
+    figures: [
+      ["38 m", "de long"],
+      ["2", "niveaux"],
+      ["1 780 m²", "de planchers"],
+      ["6 600", "pièces de terre cuite"],
+    ],
+    galleries: [
+      {
+        title: "Images",
+        text: "Deux images de synthèse calculées d’après le premier dessin du projet, et deux vues de la maquette, qui fait foi.",
+        items: [
+          ["rue", "Depuis la rue", "Image, 0,2 Mo"],
+          ["ensemble", "Vue d’ensemble", "Image, 0,3 Mo"],
+          ["maquette", "La maquette", "Image, 0,3 Mo"],
+          ["maquette-entree", "L’entrée, dans la maquette", "Image, 0,4 Mo"],
+        ],
+      },
+      {
+        title: "Plans",
+        text: "Dessins tirés de la maquette, à ouvrir puis agrandir. Les salles ne sont pas encore cloisonnées.",
+        items: [
+          ["plan-0", "Plan du rez-de-chaussée", "PDF, 0,2 Mo"],
+          ["plan-1", "Plan de l’étage", "PDF, 0,2 Mo"],
+          ["facade-rue", "Façade sur la rue", "PDF, 0,2 Mo"],
+          ["facade-jardin", "Façade sur le jardin", "PDF, 0,2 Mo"],
+          ["coupe-travers", "Coupe sur l’entrée et le patio", "PDF, 0,2 Mo"],
+          ["coupe-long", "Coupe sur le patio", "PDF, 0,1 Mo"],
+        ],
+      },
+    ],
+    rvt: "50,4 Mo",
+    ifc: "9,7 Mo (48 Mo une fois ouvert)",
+  },
+];
