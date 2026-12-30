@@ -117,7 +117,7 @@ async function* streamOf(response) {
 
 function frameBuilding() {
   const center = box.getCenter(new Vector3());
-  const toCamera = new Vector3(0.5, 0.55, 1).normalize();
+  const toCamera = new Vector3(...document.body.dataset.view.split(",").map(Number)).normalize();
   const right = new Vector3(0, 1, 0).cross(toCamera).normalize();
   const up = toCamera.clone().cross(right);
   const tanY = Math.tan((camera.fov * Math.PI) / 360);

@@ -18,10 +18,11 @@ function gallery({ title, text, items }) {
   return section;
 }
 
-function fill({ id, name, tag, cut = 0.5, intro, figures, galleries, rvt, ifc }) {
+function fill({ id, name, tag, cut = 0.5, view = [0.5, 0.55, 1], intro, figures, galleries, rvt, ifc }) {
   const folder = `batiments/${id}`;
   document.body.dataset.building = folder;
   document.body.dataset.cut = cut;
+  document.body.dataset.view = view;
   document.title = `${name} – Adrien Roland`;
   $("name").innerHTML = name + (tag ? ` <span class="tag">${tag}</span>` : "");
   $("intro").innerHTML = intro.map((text) => `<p>${text}</p>`).join("");

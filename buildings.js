@@ -1,7 +1,110 @@
 // The texts and the files of every building. A new one is an entry here and a folder in batiments/.
 // tests/smoke.cjs compares the weights with the files, outils/weigh.py writes them.
 // `cut`: where the first cut falls, when halfway up is inside a floor.
+// `view`: where the 3D is first seen from (right, up, towards the street), when trees hide the building.
 export const buildings = [
+  {
+    id: "liseron",
+    name: "Liseron",
+    tag: "Esquisse",
+    view: [-0.56, 0.35, 0.97],
+    line: "Une maison Art nouveau, portée par des tiges de métal vert qui sortent du sol.",
+    intro: [
+      "Maison pour un couple, sur deux niveaux, avec un atelier et un garage à part. Une tige de métal vert, répétée tout autour, sort du sol, porte les loggias et finit en bord de toit. Derrière une baie en forme de goutte, un escalier en spirale monte sous une verrière.",
+      "Projet d’étude au stade de l’esquisse : la structure, les façades, le toit et l’escalier sont dans la maquette&nbsp;; la plupart des cloisons, les réseaux et le mobilier n’y sont pas encore.",
+    ],
+    figures: [
+      ["179 m²", "de planchers"],
+      ["2", "niveaux"],
+      ["16", "tiges autour de la maison"],
+      ["22", "pieux sous la maison"],
+    ],
+    galleries: [
+      {
+        title: "Images",
+        text: "Quatre images de synthèse calculées d’après le projet, et deux vues de la maquette, qui fait foi.",
+        items: [
+          ["avenue", "Depuis la rue", "Image, 0,3 Mo"],
+          ["goutte", "L’entrée et l’escalier", "Image, 0,2 Mo"],
+          ["jardin", "Côté jardin", "Image, 0,2 Mo"],
+          ["clairiere", "Le toit et sa verrière", "Image, 0,3 Mo"],
+          ["maquette", "La maquette", "Image, 0,2 Mo"],
+          ["maquette-entree", "L’entrée, dans la maquette", "Image, 0,4 Mo"],
+        ],
+      },
+      {
+        title: "Plans",
+        text: "Dessins tirés de la maquette, à ouvrir puis agrandir. Les pièces ne sont pas toutes cloisonnées.",
+        items: [
+          ["plan-0", "Plan du rez-de-chaussée", "PDF, 0,1 Mo"],
+          ["plan-1", "Plan de l’étage", "PDF, 0,1 Mo"],
+          ["facade-rue", "Façade sur la rue", "PDF, 0,2 Mo"],
+          ["facade-jardin", "Façade sur le jardin", "PDF, 94 Ko"],
+          ["coupe-travers", "Coupe sur l’entrée et l’escalier", "PDF, 0,1 Mo"],
+          ["coupe-long", "Coupe sur l’escalier et la verrière", "PDF, 0,1 Mo"],
+        ],
+      },
+    ],
+    rvt: "84,2 Mo",
+    ifc: "20,3 Mo (67 Mo une fois ouvert)",
+  },
+  {
+    id: "eboulis",
+    name: "Éboulis",
+    line: "Un musée de la montagne : quatre éclats de zinc autour d’un patio, et une tour restée droite.",
+    intro: [
+      "Musée des éboulements, des glaciers et des séismes, sur trois niveaux. Quatre blocs de zinc, penchés de 12° en long et en large, entourent un patio triangulaire&nbsp;; une tour de béton, seule à rester droite, relie leurs étages. Des gradins ouverts à tous montent à la terrasse du café.",
+      "Projet d’étude, conçu et modélisé de la structure aux réseaux et au mobilier, avec ses plans de permis de construire et de consultation des entreprises.",
+    ],
+    figures: [
+      ["2 050 m²", "de pièces"],
+      ["3", "niveaux"],
+      ["18 m", "de haut pour la tour"],
+      ["12°", "de pente pour les quatre éclats"],
+      ["100", "places dans l’auditorium"],
+      ["82", "planches"],
+    ],
+    galleries: [
+      {
+        title: "Images",
+        text: "Cinq images de synthèse calculées d’après le projet, puis des vues de la maquette, qui fait foi.",
+        items: [
+          ["rue", "Les gradins et l’entrée", "Image, 0,3 Mo"],
+          ["ensemble", "Vue d’ensemble", "Image, 0,4 Mo"],
+          ["entree", "Le portail d’acier rouille", "Image, 0,2 Mo"],
+          ["arriere", "L’arrière, au-dessus de la livraison", "Image, 0,2 Mo"],
+          ["nuit", "Les gradins, la nuit", "Image, 0,2 Mo"],
+          ["maquette-toiture", "Les toits et le patio, dans la maquette", "Image, 0,4 Mo"],
+          ["hall", "Le hall et son grand escalier", "Image, 0,2 Mo"],
+          ["auditorium", "L’auditorium", "Image, 0,2 Mo"],
+          ["cafe", "Le café", "Image, 0,2 Mo"],
+          ["belvedere", "Le belvédère, au deuxième étage", "Image, 0,2 Mo"],
+          ["reseaux", "La ventilation d’un éclat", "Image, 0,3 Mo"],
+        ],
+      },
+      {
+        title: "Plans",
+        text: "Treize planches choisies parmi les 82 de la maquette, à ouvrir puis agrandir.",
+        items: [
+          ["plan-rdc", "Plan du rez-de-chaussée", "PDF, 0,4 Mo"],
+          ["plan-r1", "Plan du premier étage", "PDF, 0,3 Mo"],
+          ["plan-r2", "Plan du deuxième étage", "PDF, 0,3 Mo"],
+          ["toiture", "Plan de toiture", "PDF, 0,4 Mo"],
+          ["facades-est-ouest", "Façades est et ouest", "PDF, 0,5 Mo"],
+          ["facades-nord-sud", "Façades nord et sud", "PDF, 0,4 Mo"],
+          ["coupes", "Coupes sur la tour et le hall", "PDF, 0,2 Mo"],
+          ["coupes-eclats", "Coupes sur les éclats", "PDF, 0,5 Mo"],
+          ["charpente", "Charpente des flancs", "PDF, 0,1 Mo"],
+          ["details", "Détails de la façade et de l’escalier", "PDF, 0,7 Mo"],
+          ["plafond-rdc", "Plafonds du rez-de-chaussée", "PDF, 0,2 Mo"],
+          ["ventilation-rdc", "Ventilation du rez-de-chaussée", "PDF, 0,5 Mo"],
+          ["incendie-rdc", "Sécurité incendie du rez-de-chaussée", "PDF, 0,4 Mo"],
+        ],
+      },
+    ],
+    rvt: "87,6 Mo",
+    ifc: "15,7 Mo (64 Mo une fois ouvert)",
+  },
   {
     id: "projet-test-1",
     name: "Projet test 1",
@@ -179,4 +282,26 @@ export const buildings = [
     rvt: "50,4 Mo",
     ifc: "9,7 Mo (48 Mo une fois ouvert)",
   },
+];
+
+// Drawn, not in Revit yet: a card on the home page, no page of their own.
+export const soon = [
+  ["galet", "Galet", "Des ateliers d’artistes dans un galet posé sur des pieds de bois."],
+  ["parabole", "Parabole", "Un observatoire en trois arcs qui grandissent, du guichet au télescope."],
+  ["peristyle", "Péristyle", "Une piscine comme des thermes romains, derrière dix colonnes."],
+  ["oculus", "Oculus", "Une chapelle rose et vert amande, percée d’un grand œil rond."],
+  ["tavaillon", "Tavaillon", "Une caserne de pompiers en pierre et en bois, comme une grande ferme de montagne."],
+  ["enclume", "Enclume", "Une petite gare sous un seul toit de béton, percé de puits de lumière."],
+  ["megaphone", "Mégaphone", "Une halle de marché dont le toit sert de gradins."],
+  ["ressac", "Ressac", "Un gymnase sous six vagues de béton blanc."],
+  ["cagette", "Cagette", "Un restaurant tout en lattes de bois, autour d’un figuier."],
+  ["drap", "Drap", "Une maison de santé sous une seule coque blanche, comme un drap au vent."],
+  ["alveole", "Alvéole", "Une école maternelle où chaque classe est une coque blanche au hublot de couleur."],
+  ["paquebot", "Paquebot", "Quatorze logements dans un paquebot à quai, avec ses ponts et son mât."],
+  ["proue", "Proue", "Des bureaux de brique sombre, qui s’avancent comme une proue de navire."],
+  ["derrick", "Derrick", "Un chai suspendu à douze mâts d’acier blanc."],
+  ["meandre", "Méandre", "Un hôtel de trente chambres qui serpente dans un parc."],
+  ["bonbon", "Bonbon", "Des bains publics aux grosses colonnes rayées, sous un fronton fendu."],
+  ["pavane", "Pavane", "Une salle de concert derrière des lames de pierre, fendue d’un trait d’or."],
+  ["cerf-volant", "Cerf-volant", "Une crèche sous une coque blanche, retenue par des nervures rouges."],
 ];

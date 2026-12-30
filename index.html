@@ -13,16 +13,21 @@
   <header>
     <div id="author">Adrien Roland</div>
     <h1>Bâtiments modélisés dans Revit</h1>
-    <p>Quatre projets d’étude. Chacun s’explore en 3D dans le navigateur, avec ses plans et ses maquettes Revit et IFC à télécharger.</p>
+    <p>Six projets d’étude. Chacun s’explore en 3D dans le navigateur, avec ses plans et ses maquettes Revit et IFC à télécharger.</p>
     <p>Les trois médiathèques répondent au même programme, sur le même terrain : chacune répète une pièce différente.</p>
   </header>
   <ul id="buildings"></ul>
+  <section>
+    <h2>Prochains bâtiments</h2>
+    <p>Dix-huit projets déjà dessinés, pas encore modélisés dans Revit.</p>
+    <ul id="soon"></ul>
+  </section>
   <!-- French law: a personal site may leave out its author's address if it names its host. -->
   <footer><small>Site personnel, sans but commercial. Hébergeur : GitHub, Inc., 88 Colin P. Kelly Jr. St., San Francisco, CA 94107, États-Unis.</small></footer>
 </main>
 
 <script type="module">
-  import { buildings } from "./buildings.js";
+  import { buildings, soon } from "./buildings.js";
 
   document.getElementById("buildings").innerHTML = buildings
     .map(({ id, name, tag, line }) => `
@@ -31,6 +36,14 @@
         <h2>${name}${tag ? ` <span class="tag">${tag}</span>` : ""}</h2>
         <p>${line}</p>
       </a></li>`)
+    .join("");
+  document.getElementById("soon").innerHTML = soon
+    .map(([id, name, line]) => `
+      <li>
+        <img src="batiments/${id}/carte.jpg" alt="" loading="lazy">
+        <h3>${name} <span class="tag">Coming soon</span></h3>
+        <p>${line}</p>
+      </li>`)
     .join("");
 </script>
 </body>
