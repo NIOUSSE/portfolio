@@ -3,6 +3,7 @@ import {
   HemisphereLight, Mesh, MeshBasicMaterial, OrbitControls, PerspectiveCamera, Plane, RenderedFaces,
   Scene, Vector2, Vector3, WebGLRenderer,
 } from "./lib/lib.js";
+import { groupOf, groups } from "./groups.js";
 
 const $ = (id) => document.getElementById(id);
 const folder = document.body.dataset.building;
@@ -159,7 +160,9 @@ async function start() {
   model.onViewUpdated.add(() => wake());
   // The ground reaches far beyond: what is framed and cut is the building alone.
   const around = new Set(facts.around);
-  const ids = (await model.getItemsIdsWithGeometry()).filter((id) => !around.has(id));
+  const drawn = await model.getItemsIdsWithGeometry();
+  fillLayers(drawn);
+  const ids = drawn.filter((id) => !around.has(id));
   const boxes = await model.getBoxes(ids);
   box = boxes.reduce((all, one) => all.union(one), new Box3());
   places = boxes.map((one) => one.getCenter(new Vector3()));
@@ -257,6 +260,44 @@ addEventListener("keydown", (event) => {
   else $("close").click();
 });
 
+// ---------- Showing and hiding ----------
+
+// Per group: its elements, and whether they are shown.
+const layers = new Map();
+
+function fillLayers(ids) {
+  for (const group of Object.keys(groups)) layers.set(group, { ids: [], shown: true });
+  for (const id of ids) layers.get(groupOf(facts.items[id] ?? [], facts.texts)).ids.push(id);
+  for (const [group, label] of Object.entries(groups)) {
+    const layer = layers.get(group);
+    if (!layer.ids.length) continue;
+    const button = document.createElement("button");
+    button.type = "button";
+    button.dataset.group = group;
+    button.textContent = label;
+    button.setAttribute("aria-pressed", true);
+    button.addEventListener("click", () => toggleLayer(layer, button));
+    $("layers").append(button);
+  }
+}
+
+const shownIds = () => [...layers.values()].flatMap(({ ids, shown }) => (shown ? ids : []));
+
+async function toggleLayer(layer, button) {
+  layer.shown = !layer.shown;
+  button.setAttribute("aria-pressed", layer.shown);
+  // Its card would describe something no longer there.
+  if (!layer.shown && layer.ids.includes(selected)) await select(null);
+  await model.setVisible(layer.ids, layer.shown);
+  if (planes.length) cut();
+  await refresh();
+}
+
+$("layers-toggle").addEventListener("click", () => {
+  $("layers").hidden = !$("layers").hidden;
+  $("layers-toggle").setAttribute("aria-expanded", !$("layers").hidden);
+});
+
 // ---------- Cutting ----------
 
 // Shared by reference with the model, which skips what is cut away.
@@ -295,7 +336,7 @@ async function fillSection() {
   const turn = ++sectionTurn;
   const inside = plane.clone();
   inside.constant -= 0.01;
-  const { buffer, fillsIndices } = await model.getSection(inside);
+  const { buffer, fillsIndices } = await model.getSection(inside, shownIds());
   if (turn !== sectionTurn || !planes.length) return;
   section.geometry.dispose();
   section.geometry = new BufferGeometry();

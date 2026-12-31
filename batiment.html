@@ -43,6 +43,7 @@
       </aside>
 
       <div id="dock">
+        <div id="layers" role="group" aria-label="Éléments affichés" hidden></div>
         <div id="cut" hidden>
           <div role="group" aria-label="Sens de la coupe">
             <button type="button" data-axis="y" aria-pressed="true">Étages</button>
@@ -53,6 +54,7 @@
           <output id="cut-value"></output>
         </div>
         <nav aria-label="Outils">
+          <button id="layers-toggle" type="button" aria-expanded="false" aria-controls="layers">Afficher</button>
           <button id="cut-toggle" type="button" aria-pressed="false">Couper</button>
           <button id="home" type="button">Vue d’ensemble</button>
         </nav>

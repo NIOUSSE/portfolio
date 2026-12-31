@@ -205,6 +205,8 @@ body:not([data-state="ready"]) :is(#dock, #hint, #open) { display: none; }
 }
 nav, #cut [role="group"] { display: flex; gap: 4px; }
 nav { padding: 6px; }
+#layers { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; padding: 10px; }
+#layers button[aria-pressed="false"] { background: rgb(0 0 0 / 0.06); color: var(--muted); }
 #cut {
   display: grid;
   grid-template-columns: 1fr auto;
@@ -230,7 +232,7 @@ button {
   cursor: pointer;
 }
 button:hover { background: rgb(0 0 0 / 0.06); }
-button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+button:is([aria-pressed="true"], [aria-expanded="true"]) { background: var(--accent); color: #fff; }
 
 @media (max-width: 700px) {
   main { gap: 40px; padding-top: 28px; }
@@ -250,6 +252,7 @@ button[aria-pressed="true"] { background: var(--accent); color: #fff; }
     padding-bottom: calc(16px + env(safe-area-inset-bottom));
     border-radius: 18px 18px 0 0;
   }
+  #dock button { padding: 0 14px; }
   /* The card takes the place of the tools: closing it brings them back. */
   #card:not([hidden]) ~ #dock { display: none; }
 }
