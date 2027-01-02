@@ -1,4 +1,5 @@
 // The texts and the files of every building. A new one is an entry here and a folder in batiments/.
+// The first one opens the home page, in large.
 // tests/smoke.cjs compares the weights with the files, outils/weigh.py writes them.
 // `cut`: where the first cut falls, when halfway up is inside a floor.
 // `view`: where the 3D is first seen from (right, up, towards the street), when trees hide the building.
@@ -6,58 +7,6 @@
 // `floors`: the height of each. `visit`: on foot, where the eye is and what it looks at; the visit
 // begins at the first one. `views`: the same, from outside. `ground`: laid at that height, when there is none.
 export const buildings = [
-  {
-    id: "liseron",
-    name: "Liseron",
-    tag: "Esquisse",
-    view: [-0.56, 0.35, 0.97],
-    line: "Une maison Art nouveau, portée par des tiges de métal vert qui sortent du sol.",
-    floors: [["Rez-de-chaussée", 0.15], ["Étage", 3.45]],
-    visit: [
-      ["L’entrée", [0, -9, 1.8], [0, 0, 2.4]],
-      ["L’escalier", [0, 1, 1.8], [0, 5, 2.6]],
-      ["L’étage", [0, 7.5, 5.1], [0, 3, 4.6]],
-    ],
-    views: [["Le toit", [-9, -16, 14], [-1, 2, 5]]],
-    intro: [
-      "Maison pour un couple, sur deux niveaux, avec un atelier et un garage à part. Une tige de métal vert, répétée tout autour, sort du sol, porte les loggias et finit en bord de toit. Derrière une baie en forme de goutte, un escalier en spirale monte sous une verrière.",
-      "Projet d’étude au stade de l’esquisse&nbsp;: la structure, les façades, le toit et l’escalier sont dans la maquette&nbsp;; la plupart des cloisons, les réseaux et le mobilier n’y sont pas encore.",
-    ],
-    figures: [
-      ["179 m²", "de planchers"],
-      ["2", "niveaux"],
-      ["16", "tiges autour de la maison"],
-      ["22", "pieux sous la maison"],
-    ],
-    galleries: [
-      {
-        title: "Images",
-        text: "Quatre images de synthèse calculées d’après le projet, et deux vues de la maquette, qui fait foi.",
-        items: [
-          ["avenue", "Depuis la rue", "Image, 0,3 Mo"],
-          ["goutte", "L’entrée et l’escalier", "Image, 0,2 Mo"],
-          ["jardin", "Côté jardin", "Image, 0,2 Mo"],
-          ["clairiere", "Le toit et sa verrière", "Image, 0,3 Mo"],
-          ["maquette", "La maquette", "Image, 0,2 Mo"],
-          ["maquette-entree", "L’entrée, dans la maquette", "Image, 0,4 Mo"],
-        ],
-      },
-      {
-        title: "Plans",
-        text: "Dessins tirés de la maquette, à ouvrir puis agrandir. Les pièces ne sont pas toutes cloisonnées.",
-        items: [
-          ["plan-0", "Plan du rez-de-chaussée", "PDF, 0,1 Mo"],
-          ["plan-1", "Plan de l’étage", "PDF, 0,1 Mo"],
-          ["facade-rue", "Façade sur la rue", "PDF, 0,2 Mo"],
-          ["facade-jardin", "Façade sur le jardin", "PDF, 94 Ko"],
-          ["coupe-travers", "Coupe sur l’entrée et l’escalier", "PDF, 0,1 Mo"],
-          ["coupe-long", "Coupe sur l’escalier et la verrière", "PDF, 0,1 Mo"],
-        ],
-      },
-    ],
-    rvt: "84,2 Mo",
-    ifc: "20,3 Mo (67 Mo une fois ouvert)",
-  },
   {
     id: "eboulis",
     name: "Éboulis",
@@ -123,6 +72,58 @@ export const buildings = [
     ],
     rvt: "87,6 Mo",
     ifc: "15,7 Mo (64 Mo une fois ouvert)",
+  },
+  {
+    id: "liseron",
+    name: "Liseron",
+    tag: "Esquisse",
+    view: [-0.56, 0.35, 0.97],
+    line: "Une maison Art nouveau, portée par des tiges de métal vert qui sortent du sol.",
+    floors: [["Rez-de-chaussée", 0.15], ["Étage", 3.45]],
+    visit: [
+      ["L’entrée", [0, -9, 1.8], [0, 0, 2.4]],
+      ["L’escalier", [0, 1, 1.8], [0, 5, 2.6]],
+      ["L’étage", [0, 7.5, 5.1], [0, 3, 4.6]],
+    ],
+    views: [["Le toit", [-9, -16, 14], [-1, 2, 5]]],
+    intro: [
+      "Maison pour un couple, sur deux niveaux, avec un atelier et un garage à part. Une tige de métal vert, répétée tout autour, sort du sol, porte les loggias et finit en bord de toit. Derrière une baie en forme de goutte, un escalier en spirale monte sous une verrière.",
+      "Projet d’étude au stade de l’esquisse&nbsp;: la structure, les façades, le toit et l’escalier sont dans la maquette&nbsp;; la plupart des cloisons, les réseaux et le mobilier n’y sont pas encore.",
+    ],
+    figures: [
+      ["179 m²", "de planchers"],
+      ["2", "niveaux"],
+      ["16", "tiges autour de la maison"],
+      ["22", "pieux sous la maison"],
+    ],
+    galleries: [
+      {
+        title: "Images",
+        text: "Quatre images de synthèse calculées d’après le projet, et deux vues de la maquette, qui fait foi.",
+        items: [
+          ["avenue", "Depuis la rue", "Image, 0,3 Mo"],
+          ["goutte", "L’entrée et l’escalier", "Image, 0,2 Mo"],
+          ["jardin", "Côté jardin", "Image, 0,2 Mo"],
+          ["clairiere", "Le toit et sa verrière", "Image, 0,3 Mo"],
+          ["maquette", "La maquette", "Image, 0,2 Mo"],
+          ["maquette-entree", "L’entrée, dans la maquette", "Image, 0,4 Mo"],
+        ],
+      },
+      {
+        title: "Plans",
+        text: "Dessins tirés de la maquette, à ouvrir puis agrandir. Les pièces ne sont pas toutes cloisonnées.",
+        items: [
+          ["plan-0", "Plan du rez-de-chaussée", "PDF, 0,1 Mo"],
+          ["plan-1", "Plan de l’étage", "PDF, 0,1 Mo"],
+          ["facade-rue", "Façade sur la rue", "PDF, 0,2 Mo"],
+          ["facade-jardin", "Façade sur le jardin", "PDF, 94 Ko"],
+          ["coupe-travers", "Coupe sur l’entrée et l’escalier", "PDF, 0,1 Mo"],
+          ["coupe-long", "Coupe sur l’escalier et la verrière", "PDF, 0,1 Mo"],
+        ],
+      },
+    ],
+    rvt: "84,2 Mo",
+    ifc: "20,3 Mo (67 Mo une fois ouvert)",
   },
   {
     id: "projet-test-1",
@@ -358,15 +359,11 @@ export const soon = [
   ["galet", "Galet", "Des ateliers d’artistes dans un galet posé sur des pieds de bois."],
   ["parabole", "Parabole", "Un observatoire en trois arcs qui grandissent, du guichet au télescope."],
   ["peristyle", "Péristyle", "Une piscine comme des thermes romains, derrière dix colonnes."],
-  ["oculus", "Oculus", "Une chapelle rose et vert amande, percée d’un grand œil rond."],
   ["tavaillon", "Tavaillon", "Une caserne de pompiers en pierre et en bois, comme une grande ferme de montagne."],
   ["enclume", "Enclume", "Une petite gare sous un seul toit de béton, percé de puits de lumière."],
-  ["megaphone", "Mégaphone", "Une halle de marché dont le toit sert de gradins."],
   ["ressac", "Ressac", "Un gymnase sous six vagues de béton blanc."],
   ["cagette", "Cagette", "Un restaurant tout en lattes de bois, autour d’un figuier."],
   ["drap", "Drap", "Une maison de santé sous une seule coque blanche, comme un drap au vent."],
-  ["alveole", "Alvéole", "Une école maternelle où chaque classe est une coque blanche au hublot de couleur."],
-  ["paquebot", "Paquebot", "Quatorze logements dans un paquebot à quai, avec ses ponts et son mât."],
   ["proue", "Proue", "Des bureaux de brique sombre, qui s’avancent comme une proue de navire."],
   ["derrick", "Derrick", "Un chai suspendu à douze mâts d’acier blanc."],
   ["meandre", "Méandre", "Un hôtel de trente chambres qui serpente dans un parc."],
