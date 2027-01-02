@@ -10,20 +10,23 @@
 </head>
 <body>
 <main>
-  <header>
-    <div id="author">Adrien Roland</div>
-    <h1>Bâtiments modélisés dans Revit</h1>
-    <p>Six projets d’étude. Chacun s’explore en 3D dans le navigateur, avec ses plans et ses maquettes Revit et IFC à télécharger.</p>
-    <p>Les trois médiathèques répondent au même programme, sur le même terrain : chacune répète une pièce différente.</p>
-  </header>
-  <ul id="buildings"></ul>
-  <section>
+  <div id="opening">
+    <header>
+      <div id="author">Adrien Roland</div>
+      <a href="#prochains">Prochains bâtiments</a>
+      <h1>Bâtiments modélisés dans Revit</h1>
+      <p>Six projets d’étude. Chacun se visite à pied dans le navigateur, avec ses plans et ses maquettes Revit et IFC à télécharger.</p>
+      <p>Les trois médiathèques répondent au même programme, sur le même terrain&nbsp;: chacune répète une pièce différente.</p>
+    </header>
+    <ul id="buildings"></ul>
+  </div>
+  <section id="prochains">
     <h2>Prochains bâtiments</h2>
     <p>Dix-huit projets déjà dessinés, pas encore modélisés dans Revit.</p>
     <ul id="soon"></ul>
   </section>
   <!-- French law: a personal site may leave out its author's address if it names its host. -->
-  <footer><small>Site personnel, sans but commercial. Hébergeur : GitHub, Inc., 88 Colin P. Kelly Jr. St., San Francisco, CA 94107, États-Unis.</small></footer>
+  <footer><small>Site personnel, sans but commercial. Hébergeur&nbsp;: GitHub, Inc., 88 Colin P. Kelly Jr. St., San Francisco, CA 94107, États-Unis.</small></footer>
 </main>
 
 <script type="module">
@@ -45,6 +48,17 @@
         <p>${line}</p>
       </li>`)
     .join("");
+
+  // With a mouse, the picture of the building pointed at fills the screen, and stays there.
+  const links = [...document.querySelectorAll("#buildings a")];
+  const show = (link) => links.forEach((one) => one.toggleAttribute("data-shown", one === link));
+  for (const link of links) {
+    link.addEventListener("pointerenter", () => show(link));
+    link.addEventListener("focus", () => show(link));
+  }
+  // Back from a building, its picture is the one on the screen.
+  const from = new URL(document.referrer || location).search;
+  show(links.find(({ search }) => search === from) ?? links[0]);
 </script>
 </body>
 </html>

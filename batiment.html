@@ -9,65 +9,151 @@
   <link rel="stylesheet" href="style.css">
   <link rel="modulepreload" href="lib/lib.js">
 </head>
-<body data-state="loading">
-<main>
-  <header>
-    <div id="author">Adrien Roland</div>
-    <a id="back" href="./">← Tous les bâtiments</a>
-    <h1 id="name"></h1>
-    <div id="intro"></div>
-    <dl id="figures"></dl>
-  </header>
+<!-- data-mode: page (the 3D opens the page), orbit (it fills the screen) or walk (the visit on foot). -->
+<body data-state="loading" data-mode="page">
+<header id="bar">
+  <a id="back" href="./"><span aria-hidden="true">←</span> <span id="author">Adrien Roland</span></a>
+  <nav id="contents" aria-label="Dans cette page"></nav>
+</header>
 
+<main>
   <section id="apercu" aria-label="Maquette 3D">
-    <!-- In the page, a picture that opens; as the target of the address (#maquette), the full-screen viewer. -->
-    <div id="maquette">
+    <div id="stage">
+      <img id="poster" alt="">
       <canvas id="view" aria-label="Maquette 3D du bâtiment"></canvas>
 
-      <a id="open" href="#maquette"><span>Explorer la maquette en 3D</span></a>
+      <div id="cover">
+        <h1 id="name"></h1>
+        <p id="line"></p>
+        <div id="ways">
+          <a id="visit" href="#visite">Visiter à pied</a>
+          <a id="open" href="#maquette">Voir la maquette</a>
+        </div>
+        <div id="loader" role="status">
+          <span id="loader-text">Chargement de la maquette…</span>
+          <progress id="loader-bar" max="1" value="0"></progress>
+        </div>
+      </div>
 
       <div id="top">
-        <a id="close" href="#apercu">← Retour</a>
-        <p id="hint">Glisser pour tourner, molette ou deux doigts pour zoomer, cliquer sur un élément pour le lire.</p>
+        <a id="close" href="#apercu"><span aria-hidden="true">←</span> <span>Retour</span></a>
+        <b id="title"></b>
+        <div id="modes" role="group" aria-label="Façon de regarder">
+          <a href="#maquette" data-mode-link="orbit">Maquette</a>
+          <a href="#visite" data-mode-link="walk">Visite</a>
+        </div>
       </div>
 
-      <div id="loader" role="status">
-        <p id="loader-text">Chargement de la maquette…</p>
-        <progress id="loader-bar" max="1" value="0"></progress>
-      </div>
+      <nav id="tools" aria-label="Outils">
+        <button type="button" data-tool="views" aria-expanded="false" aria-controls="views">
+          <svg viewBox="0 0 24 24"><path d="M4 8h3l1.5-2.5h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.4"/></svg>Vues
+        </button>
+        <button type="button" data-tool="floors" aria-expanded="false" aria-controls="floors">
+          <svg viewBox="0 0 24 24"><path d="m12 4 9 4.5-9 4.5-9-4.5z"/><path d="m3 12.5 9 4.5 9-4.5"/><path d="m3 16.5 9 4.5 9-4.5"/></svg>Étages
+        </button>
+        <button type="button" data-tool="cut" aria-expanded="false" aria-controls="cut">
+          <svg viewBox="0 0 24 24"><path d="M5 20V9l7-5 7 5v11"/><path d="M2 14h20" stroke-dasharray="3 2.4"/></svg>Couper
+        </button>
+        <button type="button" data-tool="layers" aria-expanded="false" aria-controls="layers">
+          <svg viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></svg>Afficher
+        </button>
+        <button type="button" data-tool="measure" aria-expanded="false" aria-controls="measure">
+          <svg viewBox="0 0 24 24"><path d="m3.5 15.5 12-12 5 5-12 12z"/><path d="m7 12 2 2m1-5 2 2m1-5 2 2"/></svg>Mesurer
+        </button>
+        <button type="button" data-tool="sun" aria-expanded="false" aria-controls="sun">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v3m0 13v3M2.5 12h3m13 0h3M5.3 5.3l2.1 2.1m9.2 9.2 2.1 2.1m0-13.4-2.1 2.1m-9.2 9.2-2.1 2.1"/></svg>Soleil
+        </button>
+      </nav>
 
-      <aside id="card" hidden aria-live="polite">
-        <button id="card-close" type="button" aria-label="Fermer la fiche">×</button>
-        <h2 id="card-title"></h2>
-        <dl id="card-rows"></dl>
-      </aside>
-
-      <div id="dock">
-        <div id="layers" role="group" aria-label="Éléments affichés" hidden></div>
-        <div id="cut" hidden>
-          <div role="group" aria-label="Sens de la coupe">
-            <button type="button" data-axis="y" aria-pressed="true">Étages</button>
+      <div id="side">
+        <section id="views" class="panel" hidden>
+          <h2>Vues</h2>
+          <div class="list" id="views-outside"><button id="home" type="button">Vue d’ensemble</button></div>
+          <h3>À pied</h3>
+          <div class="list" id="views-inside"></div>
+        </section>
+        <section id="floors" class="panel" hidden>
+          <h2>Étages</h2>
+          <div class="list" id="floors-list"></div>
+        </section>
+        <section id="cut" class="panel" hidden>
+          <h2>Couper</h2>
+          <div class="segments" role="group" aria-label="Sens de la coupe">
+            <button type="button" data-axis="y" aria-pressed="true">Hauteur</button>
             <button type="button" data-axis="x" aria-pressed="false">Longueur</button>
             <button type="button" data-axis="z" aria-pressed="false">Largeur</button>
           </div>
-          <input id="cut-position" type="range" min="0" max="1" step="0.002" aria-label="Position de la coupe">
-          <output id="cut-value"></output>
-        </div>
-        <nav aria-label="Outils">
-          <button id="layers-toggle" type="button" aria-expanded="false" aria-controls="layers">Afficher</button>
-          <button id="cut-toggle" type="button" aria-pressed="false">Couper</button>
-          <button id="home" type="button">Vue d’ensemble</button>
-        </nav>
+          <div class="slider">
+            <input id="cut-position" type="range" min="0" max="1" step="0.002" aria-label="Position de la coupe">
+            <output id="cut-value"></output>
+          </div>
+          <div class="list"><button id="cut-off" type="button">Retirer la coupe</button></div>
+        </section>
+        <section id="layers" class="panel" hidden>
+          <h2>Afficher</h2>
+          <div class="list" id="layers-list"></div>
+        </section>
+        <section id="measure" class="panel" hidden>
+          <h2>Mesurer</h2>
+          <output id="measure-value"></output>
+          <p id="measure-help"></p>
+        </section>
+        <section id="sun" class="panel" hidden>
+          <h2>Soleil</h2>
+          <div class="slider">
+            <input id="sun-hour" type="range" min="7" max="21" step="0.25" value="10.5" aria-label="Heure">
+            <output id="sun-value"></output>
+          </div>
+          <div class="list"><button id="shadows" type="button" aria-pressed="true">Ombres</button></div>
+          <p>Course indicative : l’orientation du terrain n’est pas donnée.</p>
+        </section>
+        <aside id="card" class="panel" hidden aria-live="polite">
+          <button id="card-close" type="button" aria-label="Fermer la fiche">×</button>
+          <h2 id="card-title"></h2>
+          <dl id="card-rows"></dl>
+        </aside>
       </div>
+
+      <p id="hint"></p>
+
+      <div id="gate">
+        <ul>
+          <li><kbd>Z</kbd><kbd>Q</kbd><kbd>S</kbd><kbd>D</kbd> marcher</li>
+          <li>Souris : regarder</li>
+          <li><kbd>Maj</kbd> courir</li>
+          <li>Clic : lire un élément</li>
+          <li><kbd>←</kbd><kbd>→</kbd> tourner</li>
+          <li><kbd>Échap</kbd> libérer la souris</li>
+        </ul>
+        <button id="enter" type="button">Commencer la visite</button>
+      </div>
+      <i id="sight" hidden></i>
+      <div id="stick" aria-hidden="true"><i></i></div>
+      <svg id="ruler" aria-hidden="true"><line/><circle r="5"/><circle r="5"/><text/></svg>
     </div>
   </section>
 
-  <section id="files">
-    <h2>Téléchargement</h2>
+  <section id="projet">
+    <div id="intro"></div>
+    <dl id="figures"></dl>
+  </section>
+
+  <section id="fichiers">
+    <h2>Fichiers</h2>
     <p>La maquette complète, dans deux formats. Le fichier Revit s’ouvre avec Revit 2027 ou une version plus récente. L’IFC est un format ouvert, que lisent la plupart des logiciels du bâtiment. À regarder et à étudier, sans usage commercial.</p>
     <ul id="downloads"></ul>
   </section>
+
+  <a id="next"></a>
 </main>
+
+<dialog id="lightbox" aria-label="Image agrandie">
+  <img alt="">
+  <p></p>
+  <button type="button" data-turn="-1" aria-label="Image précédente">‹</button>
+  <button type="button" data-turn="1" aria-label="Image suivante">›</button>
+  <button type="button" data-turn="0" aria-label="Fermer">×</button>
+</dialog>
 
 <script type="module" src="building.js"></script>
 </body>

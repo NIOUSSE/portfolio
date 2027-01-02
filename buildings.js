@@ -2,6 +2,9 @@
 // tests/smoke.cjs compares the weights with the files, outils/weigh.py writes them.
 // `cut`: where the first cut falls, when halfway up is inside a floor.
 // `view`: where the 3D is first seen from (right, up, towards the street), when trees hide the building.
+// Places are those of Revit, in metres: x, y towards the top of the plan, height.
+// `floors`: the height of each. `visit`: on foot, where the eye is and what it looks at; the visit
+// begins at the first one. `views`: the same, from outside. `ground`: laid at that height, when there is none.
 export const buildings = [
   {
     id: "liseron",
@@ -9,9 +12,16 @@ export const buildings = [
     tag: "Esquisse",
     view: [-0.56, 0.35, 0.97],
     line: "Une maison Art nouveau, portée par des tiges de métal vert qui sortent du sol.",
+    floors: [["Rez-de-chaussée", 0.15], ["Étage", 3.45]],
+    visit: [
+      ["L’entrée", [0, -9, 1.8], [0, 0, 2.4]],
+      ["L’escalier", [0, 1, 1.8], [0, 5, 2.6]],
+      ["L’étage", [0, 7.5, 5.1], [0, 3, 4.6]],
+    ],
+    views: [["Le toit", [-9, -16, 14], [-1, 2, 5]]],
     intro: [
       "Maison pour un couple, sur deux niveaux, avec un atelier et un garage à part. Une tige de métal vert, répétée tout autour, sort du sol, porte les loggias et finit en bord de toit. Derrière une baie en forme de goutte, un escalier en spirale monte sous une verrière.",
-      "Projet d’étude au stade de l’esquisse : la structure, les façades, le toit et l’escalier sont dans la maquette&nbsp;; la plupart des cloisons, les réseaux et le mobilier n’y sont pas encore.",
+      "Projet d’étude au stade de l’esquisse&nbsp;: la structure, les façades, le toit et l’escalier sont dans la maquette&nbsp;; la plupart des cloisons, les réseaux et le mobilier n’y sont pas encore.",
     ],
     figures: [
       ["179 m²", "de planchers"],
@@ -51,7 +61,16 @@ export const buildings = [
   {
     id: "eboulis",
     name: "Éboulis",
-    line: "Un musée de la montagne : quatre éclats de zinc autour d’un patio, et une tour restée droite.",
+    line: "Un musée de la montagne&nbsp;: quatre éclats de zinc autour d’un patio, et une tour restée droite.",
+    floors: [["Rez-de-chaussée", 0], ["Premier étage", 3.476], ["Deuxième étage", 6.636]],
+    visit: [
+      ["L’entrée", [-4, -9, 1.65], [3, 5, 2.5]],
+      ["Le hall", [3, 9, 1.65], [10, 19, 2.6]],
+      ["L’auditorium", [-11, 5, 1.65], [-18, 14, 1.5]],
+      ["Le café", [-8, 10, 5.1], [-12, 17, 4.8]],
+      ["Le belvédère", [6, 12, 8.3], [3, 2, 8]],
+    ],
+    views: [["Les gradins", [-30, -22, 14], [-6, 6, 3]]],
     intro: [
       "Musée des éboulements, des glaciers et des séismes, sur trois niveaux. Quatre blocs de zinc, penchés de 12° en long et en large, entourent un patio triangulaire&nbsp;; une tour de béton, seule à rester droite, relie leurs étages. Des gradins ouverts à tous montent à la terrasse du café.",
       "Projet d’étude, conçu et modélisé de la structure aux réseaux et au mobilier, avec ses plans de permis de construire et de consultation des entreprises.",
@@ -109,8 +128,22 @@ export const buildings = [
     id: "projet-test-1",
     name: "Projet test 1",
     line: "Un siège d’entreprise en anneau, autour d’un jardin.",
+    floors: [
+      ["Rez-de-chaussée", 0], ["Premier étage", 4.9], ["Deuxième étage", 9.8], ["Troisième étage", 14.7],
+      ["Toiture-terrasse", 19.6],
+    ],
+    visit: [
+      ["L’entrée", [0, -92, 1.65], [0, -70, 4]],
+      ["Le hall", [0, -68, 1.65], [0, -40, 3]],
+      ["Le jardin", [0, -36, 1.65], [6, 0, 4]],
+      ["L’auditorium", [-7, 53, 1.65], [4, 64, 1.5]],
+      ["Un plateau de bureaux", [54, 34, 6.55], [30, 56, 6]],
+      ["La toiture-terrasse", [0, -58, 21.3], [30, 0, 19]],
+    ],
+    views: [["Le jardin, vu du ciel", [0, -95, 70], [0, 0, 0]]],
+    ground: -0.1,
     intro: [
-      "Siège d’entreprise en anneau, autour d’un jardin de 96 m de diamètre : bureaux, deux restaurants, auditorium, salle de sport et toiture-terrasse végétalisée.",
+      "Siège d’entreprise en anneau, autour d’un jardin de 96 m de diamètre&nbsp;: bureaux, deux restaurants, auditorium, salle de sport et toiture-terrasse végétalisée.",
       "Projet d’étude, conçu et modélisé de la structure aux réseaux et au mobilier.",
     ],
     figures: [
@@ -121,8 +154,22 @@ export const buildings = [
     ],
     galleries: [
       {
+        title: "Images",
+        text: "Vues tirées de la maquette, à ouvrir puis agrandir.",
+        items: [
+          ["jardin-ciel", "Le jardin, au milieu de l’anneau", "Image, 0,2 Mo"],
+          ["entree", "L’entrée, entre les nervures", "Image, 0,1 Mo"],
+          ["jardin", "Dans le jardin", "Image, 0,2 Mo"],
+          ["hall", "Le hall, ouvert sur le jardin", "Image, 0,1 Mo"],
+          ["bureaux", "Un plateau de bureaux", "Image, 85 Ko"],
+          ["auditorium", "L’auditorium", "Image, 83 Ko"],
+          ["toiture", "La toiture-terrasse, sous les nervures", "Image, 0,1 Mo"],
+          ["ensemble", "Vue d’ensemble", "Image, 0,2 Mo"],
+        ],
+      },
+      {
         title: "Plans",
-        text: "Douze planches choisies parmi 119, à ouvrir puis agrandir. Elles datent du 16 décembre 2026 : le jardin et les sas du patio, ajoutés ensuite, se voient seulement dans la maquette.",
+        text: "Douze planches choisies parmi 119, à ouvrir puis agrandir. Elles datent du 16 décembre 2026&nbsp;: le jardin et les sas du patio, ajoutés ensuite, se voient seulement dans la maquette.",
         items: [
           ["axonometrie", "Vue d’ensemble", "PDF, 3,2 Mo"],
           ["eclate-rdc", "Rez-de-chaussée en volume", "PDF, 2,0 Mo"],
@@ -146,8 +193,16 @@ export const buildings = [
     id: "mediatheque",
     name: "Médiathèque",
     line: "Trois niveaux de lecture sous seize nervures de béton blanc.",
+    floors: [["Rez-de-chaussée", 0], ["Premier étage", 3.6], ["Deuxième étage", 7.2]],
+    visit: [
+      ["L’entrée", [38, -12, 1.65], [38, 2, 3]],
+      ["Le hall", [34, 3, 1.65], [46, 8, 2]],
+      ["La salle jeunesse", [30, 4, 5.25], [4, 8, 4.6]],
+      ["La salle des adultes", [30, 4, 8.85], [4, 8, 8.4]],
+    ],
+    views: [["Côté jardin", [75, 45, 14], [30, 6, 6]]],
     intro: [
-      "Médiathèque de quartier sur trois niveaux. Une seule pièce, une nervure de béton blanc répétée tous les 4 m, dessine les deux façades : des arches côté rue, des côtes et des lames horizontales côté jardin.",
+      "Médiathèque de quartier sur trois niveaux. Une seule pièce, une nervure de béton blanc répétée tous les 4 m, dessine les deux façades&nbsp;: des arches côté rue, des côtes et des lames horizontales côté jardin.",
       "Projet d’étude, conçu et modélisé de la structure aux réseaux et au mobilier.",
     ],
     figures: [
@@ -162,7 +217,7 @@ export const buildings = [
         title: "Images",
         text: "Vues tirées de la maquette, à ouvrir puis agrandir.",
         items: [
-          ["ensemble", "Vue d’ensemble", "Image, 0,2 Mo"],
+          ["ensemble", "Vue d’ensemble", "Image, 0,1 Mo"],
           ["entree", "L’entrée, entre deux jambes d’une nervure", "Image, 0,3 Mo"],
           ["toiture", "La toiture et le jardin", "Image, 0,3 Mo"],
           ["hall", "Le hall et son escalier", "Image, 0,3 Mo"],
@@ -200,9 +255,16 @@ export const buildings = [
     tag: "Esquisse",
     cut: 0.62,
     line: "Une médiathèque faite d’un seul demi-cercle, répété du sol au toit.",
+    floors: [["Rez-de-chaussée", 0], ["Étage", 3.9]],
+    visit: [
+      ["L’entrée", [25, -14, 1.65], [25, 0, 3]],
+      ["Le rez-de-chaussée", [25, 3, 1.65], [10, 14, 2]],
+      ["L’étage", [25, 3, 5.55], [8, 12, 5.5]],
+    ],
+    views: [["Le toit planté", [60, 45, 22], [25, 10, 4]]],
     intro: [
       "Médiathèque de quartier sur deux niveaux. Un demi-cercle de 3,30 m de rayon, répété dans les deux sens, forme les voûtes, les façades et le toit planté, qui se cabre vers la rue.",
-      "Projet d’étude au stade de l’esquisse : la structure, les façades et la toiture sont dans la maquette&nbsp;; les cloisons, les réseaux et le mobilier n’y sont pas encore.",
+      "Projet d’étude au stade de l’esquisse&nbsp;: la structure, les façades et la toiture sont dans la maquette&nbsp;; les cloisons, les réseaux et le mobilier n’y sont pas encore.",
     ],
     figures: [
       ["51 m", "de long"],
@@ -245,9 +307,16 @@ export const buildings = [
     tag: "Esquisse",
     cut: 0.62,
     line: "Une médiathèque autour d’un patio, derrière un écran de terre cuite.",
+    floors: [["Rez-de-chaussée", 0], ["Étage", 3.6]],
+    visit: [
+      ["L’entrée", [17, -13, 1.65], [17, 0, 2.4]],
+      ["Le patio", [17, 11, 1.65], [17, 18, 3]],
+      ["L’étage", [30, 5, 5.25], [12, 5, 5]],
+    ],
+    views: [["Le patio, vu du ciel", [17, -18, 30], [17, 14, 2]]],
     intro: [
       "Médiathèque de quartier sur deux niveaux, autour d’un patio. Une pièce creuse de terre cuite en losange, répétée de la façade au toit, s’ouvre ou se ferme selon la lumière voulue.",
-      "Projet d’étude au stade de l’esquisse : la structure, les façades et la toiture sont dans la maquette&nbsp;; les cloisons, les réseaux et le mobilier n’y sont pas encore.",
+      "Projet d’étude au stade de l’esquisse&nbsp;: la structure, les façades et la toiture sont dans la maquette&nbsp;; les cloisons, les réseaux et le mobilier n’y sont pas encore.",
     ],
     figures: [
       ["38 m", "de long"],

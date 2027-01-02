@@ -26,10 +26,18 @@ const names = {
 
 const find = (rules, text) => Object.keys(rules).find((group) => rules[group].test(text));
 
-/** The group of one element: `row` is its line in info.json, `texts` the words it points to. */
-export function groupOf(row, texts) {
+function read(row, texts) {
   const facts = {};
   for (let i = 0; i < row.length; i += 2) facts[texts[row[i]]] = texts[row[i + 1]];
+  return facts;
+}
+
+/** The Revit category of one element: `row` is its line in info.json, `texts` the words it points to. */
+export const categoryOf = (row, texts) => read(row, texts).Catégorie ?? "";
+
+/** The group of one element. */
+export function groupOf(row, texts) {
+  const facts = read(row, texts);
   const { Nom: name = "", Type: type = "", Catégorie: category = "" } = facts;
   // A wall or a floor is named by its type, a generic model by its family.
   const label = /^(Murs|Sols)$/.test(category) ? type : name;
